@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>آلة حاسبة متطورة</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #0f0f12; }
+        .calc { background: #1a1a2e; padding: 20px; border-radius: 30px; box-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff; border: 2px solid #333; }
+        #display { width: 100%; height: 50px; font-size: 24px; text-align: right; margin-bottom: 20px; background: transparent; border: none; color: #fff; border-bottom: 2px solid #ff00ff; }
+        .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        button { 
+            padding: 20px; font-size: 18px; border-radius: 15px; border: none; 
+            background: #252545; color: white; cursor: pointer; transition: 0.2s;
+        }
+        /* تأثير عند الضغط */
+        button:active { transform: scale(0.9); box-shadow: 0 0 15px #fff; background: #ff00ff; }
+    </style>
+</head>
+<body>
+
+<div class="calc">
+    <input type="text" id="display" disabled>
+    <div class="buttons">
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="appendToDisplay('/')">/</button>
+        <button onclick="appendToDisplay('*')">*</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button onclick="appendToDisplay('-')">-</button>
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button onclick="appendToDisplay('+')">+</button>
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+    function appendToDisplay(input) { display.value += input; }
+    function clearDisplay() { display.value = ""; }
+    function deleteLast() { display.value = display.value.slice(0, -1); }
+    function calculate() {
+        try { display.value = eval(display.value); }
+        catch(e) { display.value = "Error"; }
+    }
+</script>
+</body>
+</html>
